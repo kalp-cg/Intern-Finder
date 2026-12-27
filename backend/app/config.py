@@ -29,8 +29,6 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     settings = Settings()
-    # Render gives postgresql://, SQLAlchemy needs to know the driver.
-    settings.database_url = settings.database_url.replace("postgresql://", "postgresql+psycopg://", 1)
     if len(settings.session_secret) < 32:
         raise RuntimeError("SESSION_SECRET must be at least 32 characters. See .env.example")
     return settings

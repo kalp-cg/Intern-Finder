@@ -37,14 +37,11 @@ export default function SettingsPage() {
           <dd>{stats.dry_run ? "On. No emails are sent." : "Off"}</dd>
           <dt className="text-ink-2">Autopilot</dt>
           <dd>
-            {!stats.autopilot.on
-              ? "Off here. It runs on the server."
-              : `${stats.autopilot.paused ? "Paused" : "On"}. Sent in the last 24 hours: ${stats.autopilot.sent_today}. Waiting: ${stats.autopilot.waiting}.`}
-            {stats.autopilot.on && (
-              <button className="btn ml-3" onClick={() => pause(!stats.autopilot.paused)}>
-                {stats.autopilot.paused ? "Start sending" : "Pause sending"}
-              </button>
-            )}
+            {stats.autopilot.paused ? "Paused" : "Not paused"}. Sent in the last 24 hours: {stats.autopilot.sent_today}. Waiting:{" "}
+            {stats.autopilot.waiting}.
+            <button className="btn ml-3" onClick={() => pause(!stats.autopilot.paused)}>
+              {stats.autopilot.paused ? "Start sending" : "Pause sending"}
+            </button>
             {problem && <ErrorNote message={problem} />}
           </dd>
           <dt className="text-ink-2">AI scoring</dt>

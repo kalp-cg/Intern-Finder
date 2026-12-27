@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 import pytest
 from sqlalchemy import select
 
-from app import auth
+from app import auth, daily
 from app.config import get_settings
 from app.models import Draft, Job, Score, Setting
 from app.services import autopilot, mailer
@@ -164,3 +164,25 @@ def test_login_link_goes_only_to_me(anon, notes, monkeypatch):
 
 def test_pause_needs_login(anon):
     assert anon.post("/api/autopilot", json={"paused": True}).status_code == 401
+
+
+def test_daily_run_prints_no_private_details(db, make_raw, outbox, monkeypatch, capsys):
+    add(db, make_raw, 1, "jobs@secret.com", company="SecretCo")
+
+    def broken(*a):
+        raise RuntimeError("SecretCo jobs@secret.com")
+    monkeypatch.setattr(autopilot, "tick", broken)
+    monkeypatch.setattr(daily.sys, "argv", ["daily"])
+    monkeypatch.setattr(daily.logging, "disable", lambda level: None)
+    assert daily.main() == 1
+    out = "".join(capsys.readouterr())
+    assert "RuntimeError" in out and "ecret" not in out
+
+
+def test_resume_can_come_from_the_database(db, monkeypatch, tmp_path):
+    monkeypatch.setattr(mailer, "RESUME", tmp_path / "none.pdf")
+    with pytest.raises(mailer.SetupError):
+        mailer._resume()
+    db.add(Setting(key=mailer.RESUME_KEY, value={"pdf": "JVBERg=="}))
+    db.commit()
+    assert mailer._resume() == b"%PDF"

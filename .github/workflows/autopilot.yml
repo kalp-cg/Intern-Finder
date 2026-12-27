@@ -1,0 +1,44 @@
+name: Autopilot
+
+# Each run looks at the clock, does the one thing that is due (search, plan email, or one application), and stops.
+# Times are UTC: 00:37 is 06:07 in India, 03-12 is 08:30 to 18:30.
+on:
+  schedule:
+    - cron: "37 0 * * 1-5"
+    - cron: "7,22,37,52 3-12 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      test_email:
+        description: Only send a test email to me
+        type: boolean
+        default: true
+
+concurrency: autopilot # never two at once
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    if: github.event_name == 'workflow_dispatch' || vars.AUTOPILOT == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://not-set' }}
+      ALLOWED_EMAIL: ${{ secrets.ALLOWED_EMAIL }}
+      SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_MODEL: gemini-3.5-flash-lite
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q uv && uv sync -q --frozen --no-dev
+      - if: inputs.test_email
+        run: .venv/bin/python -m app.daily test
+      - if: ${{ !inputs.test_email }}
+        run: .venv/bin/alembic upgrade head && .venv/bin/python -m app.daily

@@ -11,10 +11,12 @@ from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 from app.config import ROOT, get_profile, get_settings
-from app.models import Draft, Event, Job
+from app.db import get_engine
+from app.models import Draft, Event, Job, Setting
 
 RESUME = ROOT / "config/resume.pdf"
 RESUME_SECRET = Path("/etc/secrets/resume.b64")  # on Render, so the resume is never in the public repo
+RESUME_KEY = "resume"
 DAILY_LIMIT = 10
 LOCK_ID = 7_201_002
 
@@ -36,6 +38,9 @@ def _resume() -> bytes:
         return base64.b64decode(RESUME_SECRET.read_text())
     if RESUME.exists():
         return RESUME.read_bytes()
+    with Session(get_engine()) as session:
+        if saved := session.get(Setting, RESUME_KEY):
+            return base64.b64decode(saved.value["pdf"])
     raise SetupError("The resume file is missing")
 
 
