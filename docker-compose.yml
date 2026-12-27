@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    command: postgres -c shared_buffers=64MB
+    mem_limit: 256m
+    environment:
+      POSTGRES_USER: jobpilot
+      POSTGRES_PASSWORD: jobpilot
+      POSTGRES_DB: jobpilot
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["jobpilot-data:/var/lib/postgresql/data"]
+
+volumes:
+  jobpilot-data:

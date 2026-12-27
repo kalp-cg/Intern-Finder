@@ -1,0 +1,34 @@
+[project]
+name = "jobpilot"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.168.5",
+    "google-auth>=2.63.7",
+    "httpx>=0.29.0",
+    "itsdangerous>=2.2.0",
+    "psycopg[binary]>=3.3.11",
+    "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.5",
+    "requests>=2.34.2",
+    "sqlalchemy>=2.1.10",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S"]
+ignore = ["B008", "E501", "E741", "S101"]

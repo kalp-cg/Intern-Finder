@@ -1,0 +1,61 @@
+# The only facts JobPilot may use about you. Taken from your 23 Dec 2026 resume.
+# Please check every line. If it is not here, JobPilot must not say it.
+name: Kalp Patel
+summary: 3rd-year B.Tech Computer Science student in Ahmedabad, India (2024-2028), CGPA 9.4/10
+min_stipend_inr: 0  # 0 = no minimum. Unpaid jobs and jobs that ask for a fee are still blocked
+links:
+  github: https://github.com/kalp-cg
+  portfolio: https://kalppatel.me
+  linkedin: https://www.linkedin.com/in/kalp-patel-/
+skills: [TypeScript, JavaScript, Python, Dart, Java, SQL, React, Next.js, Tailwind CSS, Flutter,
+  Node.js, Express, FastAPI, REST APIs, WebSockets, JWT, Prisma, PostgreSQL, MongoDB, SQLite,
+  LLM agents, RAG, MCP, Firebase, AWS S3, Docker, GitHub Actions, Git, Linux, pytest]
+work:
+  - key: pgradar
+    name: PGRadar
+    role: Full-stack developer (freelance), Jun 2026 - present
+    link: https://pgradar.com
+    tech: [React, TypeScript, Node.js, Express, MongoDB, Razorpay, Cloudinary, GitHub Actions]
+    facts:
+      - Built a live PG and hostel booking platform as the only developer
+      - Four separate portals for students, owners, service providers and admins
+      - Razorpay subscriptions, SMS OTP login with rate limits, visit bookings and PDF receipts
+      - GitHub Actions runs type checks and unit tests before each deployment
+  - key: ambiguity
+    name: Ambiguity Labs
+    role: AI benchmark engineering intern (remote), Aug 2026 - Oct 2026
+    tech: [Python, pytest, Docker]
+    facts:
+      - Designed multi-stage tasks (25+ reasoning steps) to evaluate AI agents
+      - Wrote pytest suites that catch hallucinated or fabricated answers
+      - Packaged tasks in reproducible Docker environments
+projects:
+  - key: sentinelgraph
+    name: SentinelGraph
+    link: https://graph-hacks-alpha.vercel.app/
+    tech: [Next.js, Python, FastAPI, FalkorDB, MCP, WebSockets]
+    facts:
+      - AI incident-response agent that traces a failure across a simulated 38-service system
+      - The agent can only propose a fix, and nothing changes until a person approves it
+      - 12 graph tools through an MCP server, with each step streamed over WebSockets
+  - key: dhanpath
+    name: DhanPath
+    link: https://play.google.com/store/apps/details?id=com.dhanpath.tracker
+    tech: [Flutter, SQLite]
+    facts:
+      - Offline UPI expense tracker, live on Google Play with 100+ downloads
+      - Turns bank SMS and UPI alerts into a ledger on the phone, with no login or server
+  - key: voice-rag-goa
+    name: Voice RAG Goa
+    link: https://voice-hhgoa.onrender.com
+    tech: [Python, FastAPI, Qdrant, RAG]
+    facts:
+      - Voice question answering in 13 Indian languages that shows its sources
+      - Combined vector and BM25 search, 93 ms median search-to-answer time over 190 local test queries
+  - key: allotly
+    name: Allotly
+    link: https://github.com/kalp-cg/ipo-allotment-AI-App
+    tech: [Flutter, SQLCipher, Firebase, Python, GitHub Actions]
+    facts:
+      - Indian IPO app, in testing, that checks allotments for a family across 4 registrars
+      - PANs are stored encrypted on the phone
